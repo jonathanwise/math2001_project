@@ -1,7 +1,13 @@
 import parity
+import remainders_by_2
 
 theorem even_or_odd (n : ℕ)
 : is_even n ∨ is_odd n := by
+<<<<<<< HEAD
+  unfold is_even
+  unfold is_odd
+  exact remainders_by_2 n
+=======
   induction n -- doing this by standard induction on n
   case zero =>
     apply Or.inl -- proving that zero is even
@@ -23,3 +29,4 @@ theorem even_or_odd (n : ℕ)
       unfold remainder -- unfolds the remainder functionality
       rewrite [ih] -- turns r into 2 using the previous step
       rfl -- r is 2 in this case so we get the whole thing equal to 0, need to show 0=0 so rfl
+>>>>>>> upstream/main
