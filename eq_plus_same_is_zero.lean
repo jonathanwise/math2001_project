@@ -18,3 +18,4 @@ theorem eq_plus_same_is_zero {m n : ℕ} : m + n = m → n = 0 := by
     have h3 := h2 h
     have h4 := ih h3
     exact h4
+    

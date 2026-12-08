@@ -1,7 +1,7 @@
 import natural_numbers
 import peano
 
-theorem ne_succ ( n : ℕ )
+theorem ne_succ ( n : ℕ ) 
 : n ≠ n.succ := by
  induction n with
   | zero =>
@@ -35,3 +35,15 @@ theorem ne_succ3 ( n : ℕ )
     apply ih
     apply succ_inj
     exact h
+
+
+theorem ne_succ4 ( n : ℕ )
+: n ≠ n.succ := by
+  unfold Ne
+  induction n
+  case zero =>
+    decide
+  case succ n ih =>
+    intro h
+    injection h with h'
+    contradiction

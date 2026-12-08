@@ -22,3 +22,15 @@ example (n : ℕ)
   · unfold le
     exact Exists.intro 1 rfl
   · exact ne_succ n
+
+
+theorem lt_succ2 (n : ℕ)
+: n < n.succ := by
+  unfold lt
+  unfold le
+  constructor
+  ·
+    apply Exists.intro ℕ.zero.succ
+    rfl
+  ·
+    apply ne_succ
